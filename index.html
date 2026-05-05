@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.7;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+      padding: 0 20px;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #0ea5e9);
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin-bottom: 30px;
+      color: #cbd5e1;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .primary-btn {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .secondary-btn {
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.25);
+    }
+
+    section {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 100px 0;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 700px;
+      margin: auto auto 50px;
+      color: #cbd5e1;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+    }
+
+    .skills, .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 30px 25px;
+      border-radius: 18px;
+      text-align: center;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+      box-shadow: 0 15px 35px rgba(56,189,248,0.15);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .contact form {
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .contact textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .contact button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 16px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8;
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Portfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Hello, I'm <span>saumy</span></h1>
+  <p>Professional Web Developer specializing in modern websites, responsive applications, UI/UX design, and business-focused digital solutions.</p>
+  <div class="btn-group">
+    <a href="#projects" class="btn primary-btn">View Projects</a>
+    <a href="#contact" class="btn secondary-btn">Contact Me</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p class="section-subtitle">Dedicated to building high-performance digital experiences with modern technologies.</p>
+  <div class="about-content">
+    <div class="about-text">
+      <p>I am a results-driven developer with expertise in creating enterprise-grade websites, scalable admin dashboards, e-commerce platforms, and user-focused web applications. My mission is to deliver professional, elegant, and efficient digital products.</p>
+    </div>
+    <div class="card">
+      <img src="/diablo.jpg" alt="professional image" width="100%"> 
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Professional Skills</h2>
+  <p class="section-subtitle">Core technologies and expertise powering modern digital products.</p>
+  <div class="skills">
+    <div class="card"><h3>Frontend</h3><p>HTML5, CSS3, JavaScript, React.js</p></div>
+    <div class="card"><h3>Backend</h3><p>Node.js, Express.js, MongoDB</p></div>
+    <div class="card"><h3>UI/UX</h3><p>Figma, Responsive Design, Branding</p></div>
+    <div class="card"><h3>Business Solutions</h3><p>E-commerce, Admin Panels, SaaS</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <p class="section-subtitle">Professional solutions developed for businesses and digital transformation.</p>
+  <div class="projects">
+    <div class="card">
+      <h3>Enterprise E-commerce Platform</h3>
+      <p>Advanced multi-vendor marketplace with admin controls and analytics.</p>
+    </div>
+    <div class="card">
+      <h3>Business Management Dashboard</h3>
+      <p>Complete admin ecosystem for operations, reporting, and automation.</p>
+    </div>
+    <div class="card">
+      <h3>Mobile-First Web Applications</h3>
+      <p>Responsive applications optimized for speed, performance, and engagement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let's Work Together</h2>
+  <p class="section-subtitle">Available for freelance, business, and enterprise projects.</p>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Project Details" required></textarea>
+    <button type="submit">Send Inquiry</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Professional Portfolio | Designed for Modern Business Growth</p>
+</footer>
+
+</body>
+</html>
